@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDENT MANAGEMENT SYSTEM</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Ancizar+Serif:ital,wght@0,300..900;1,300..900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dancing+Script:wght@400..700&family=Dokdo&family=Inika:wght@400;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Italiana&family=Itim&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Momo+Signature&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poetsen+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Satisfy&family=Space+Grotesk:wght@300..700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <section class="login-bg">
+    <div class="bg-text">
+        <a href="index.html" class="bg-tag">EduLink</a>
+        <h1>Welcome to EduLink</h1>
+    </div>
+
+    <div class="login-box">
+
+
+        <!-- Email -->
+        <input type="text" id="email" placeholder="Email" disabled>
+        <br>
+        <!-- Password -->
+        <input type="text" id="password" placeholder="Password" disabled>
+
+        <!-- Role -->
+        <div class="role-wrapper">
+            <input type="text" id="role" placeholder="Role" readonly disabled>
+            <span class="arrow" id="arrow">▼</span>
+
+            <div class="dropdown" id="dropdown">
+                <div data-link="admin.html" class="option">Admin</div>
+                <div data-link="teacher.html" class="option">Teacher</div>
+                <div data-link="student.html" class="option">Staff</div>
+            </div>
+        </div>
+
+        <!-- Login Anchor -->
+        <a href="#" id="loginBtn" class="disabled">Login</a>
+
+    </div>
+</section>
+    <script src="script/script.js"></script>
+    <script>
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const role = document.getElementById("role");
+        const arrow = document.getElementById("arrow");
+        const dropdown = document.getElementById("dropdown");
+        const loginBtn = document.getElementById("loginBtn");
+
+        // Step 1 → Enable email first
+        email.disabled = false;
+
+        // Autofill Email
+        email.addEventListener("click", () => {
+            email.value = "gayathiri@gmail.com";
+            password.disabled = false;
+        });
+
+        // Autofill Password
+        password.addEventListener("click", () => {
+            password.value = "23235635";
+            role.disabled = false;
+        });
+
+        // Show dropdown only when arrow clicked
+        arrow.addEventListener("click", () => {
+            if (!role.disabled) {
+                dropdown.style.display = "block";
+            }
+        });
+
+        // Select Role
+        document.querySelectorAll(".dropdown div").forEach(item => {
+            item.addEventListener("click", () => {
+                role.value = item.textContent;
+                dropdown.style.display = "none";
+
+                // Enable login button
+                loginBtn.classList.remove("disabled");
+
+                // Set link based on role
+                loginBtn.href = item.dataset.link;
+            });
+        });
+
+    </script>
+</body>
+</html>
